@@ -45,6 +45,9 @@
     <string name="fractal_koch_curve_description">Un segmento se divide en tres tercios y el central se sustituye por los dos lados de un triángulo equilátero. Al repetir el proceso en cada segmento la curva se vuelve infinitamente rugosa: su longitud crece sin límite dentro de un espacio acotado.</string>
     <string name="fractal_koch_curve_formula">N(k) = 4^k   |   Longitud = (4/3)^k → ∞\nD = log(4) / log(3) ≈ 1.26186</string>
 
+    <string name="fractal_julia_set_name">Conjunto de Julia</string>
+    <string name="fractal_julia_set_description">Conjunto de Julia relleno de f(z) = z² + c con c = −0,835 − 0,2321i: los puntos del plano complejo cuya órbita no escapa al infinito. Se calcula sobre una malla; más profundidad significa más resolución.</string>
+    <string name="fractal_julia_set_formula">z(n+1) = z(n)² + c   |   c = −0.835 − 0.2321i\nK(f) = { z0 : |z(n)| no tiende a ∞ }</string>
     <!-- estados -->
     <string name="fractals_error_not_found">No se encontró el fractal solicitado.</string>
     <string name="fractals_error_unknown">Ocurrió un error inesperado.</string>

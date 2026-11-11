@@ -8,6 +8,7 @@ el fractal dibujado y controles en vivo. Fractales disponibles:
 - **Alfombra de Sierpinski**
 - **Helecho de Barnsley**
 - **Curva de Koch**
+- **Conjunto de Julia** (relleno, c = −0,835 − 0,2321i)
 
 ## Flujos
 1. **Lista** (`FractalListScreen`): carga el catálogo vía `GetFractals`. Tocar un item emite
@@ -28,11 +29,12 @@ muestra esos sliders.
 | Alfombra de Sierpinski | profundidad, grosor |
 | Helecho de Barnsley | profundidad (nº de puntos), grosor (tamaño del punto) |
 | Curva de Koch | profundidad, grosor |
+| Conjunto de Julia | profundidad (resolución de la malla), grosor (tamaño del punto) |
 
 ## Arquitectura (Clean + slicing vertical)
 ```
 domain/      Fractal, FractalControl, ControlSpec, FractalParameters, Segment,
-             FractalGenerator (+ BinaryTree/Sierpinski/Carpet/BarnsleyFern/Koch), FractalGeneratorRegistry,
+             FractalGenerator (+ BinaryTree/Sierpinski/Carpet/BarnsleyFern/Koch/JuliaSet), FractalGeneratorRegistry,
              FractalRepository (interfaz), GetFractals, GetFractal      ← Kotlin puro
 data/        InMemoryFractalCatalogDataSource, FractalRepositoryImpl    ← mapea a AppError
 plugin/       FractalPlugin + FractalPlugins (único registro de fractales)
@@ -76,6 +78,19 @@ di/          fractalsModule (Koin)
   medio: todos los segmentos son del mismo nivel de recursión, así que la banda es lo que
   da el degradado a lo largo de la curva.
 
+## Modelo del conjunto de Julia
+- Conjunto relleno de `f(z) = z² + c`, `c = −0,835 − 0,2321 i`: los `z₀` cuya órbita
+  `zₙ₊₁ = zₙ² + c` no escapa (|z| > 2). Se evalúa sobre una malla de `60 × profundidad`
+  celdas por lado en la ventana `[−1,6; 1,6]²`; cada celda que no escapa en 30 iteraciones
+  se emite como un punto (`Segment` degenerado), así que `FractalCanvas` no cambia.
+- Para este `c` el conjunto es casi de medida cero (polvo en espiral): con 100 iteraciones no
+  sobrevive ninguna celda de una malla de 60 × 60. Con 30 se dibuja una vecindad del conjunto.
+- `depth` del segmento es la **banda radial** (0–7) de su distancia al origen del plano
+  complejo: da un degradado del centro hacia afuera.
+- La malla se calcula desde enteros, por lo que es exactamente simétrica respecto al origen
+  (`f(−z) = f(z)`). Determinista y acotada: máx. 300 × 300 celdas × 30 iteraciones.
+- La profundidad es resolución, no recursión; el grosor debería acompañarla para que el
+  conjunto no se vea punteado.
 Todos los generadores emiten `Segment`s en coordenadas normalizadas `[0, 1]`, así que el
 renderer (`FractalCanvas`) es el mismo. El dominio no conoce píxeles → unit-testable.
 
@@ -109,13 +124,15 @@ verdad de ese fractal:
 | Profundidad | 1–10 (8) | 1–7 (5) | 1–5 (4) | 1–5 (3) | 1–7 (4) |
 La profundidad difiere porque el coste difiere: el árbol crece como 2ⁿ (máx. 2047
 segmentos), Sierpinski como 3ⁿ (máx. 6561), la alfombra como 8ⁿ (máx. 18 725) y el
-helecho de forma lineal (máx. 20 000 puntos) y Koch como 4ⁿ (máx. 16 384).
+helecho de forma lineal (máx. 20 000 puntos), Koch como 4ⁿ (máx. 16 384) y Julia como
+(60·n)² celdas (máx. 90 000 celdas evaluadas; los puntos dibujados son una fracción).
 
 ## Cómo se testea
 - **Unit (JVM, JUnit5 + MockK)**: `BinaryTreeGeneratorTest`, `SierpinskiTriangleGeneratorTest`
   (3^N triángulos, bordes, finitud), `SierpinskiCarpetGeneratorTest`,
   `BarnsleyFernGeneratorTest` (nº de puntos, rango [0, 1], determinismo),
   `KochCurveGeneratorTest` (4ⁿ segmentos, continuidad, longitud (4/3)ⁿ, límites),
+  `JuliaSetGeneratorTest` (no vacío, simetría central, disco inscrito, determinismo, bandas),
   `FractalPluginsTest` (ids únicos, catálogo y textos derivados del plugin),
   `FractalGeneratorControlsTest` (rangos y recortes por fractal), `GetFractal(s)Test`, `FractalRepositoryImplTest`,
   `FractalParametersTest` (rangos, profundidad), `KoinGraphTest` (grafo DI).

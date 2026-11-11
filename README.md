@@ -1,33 +1,42 @@
 # Fractal Explorer
 
-App Android de ejemplo generada **aplicando el framework Android Agentic Forge** (ver
-`../../forge/`) mediante su cascada de agentes. Muestra un listado de fractales; al
+App multiplataforma (Android y Desktop) de ejemplo generada **aplicando el framework Android
+Agentic Forge** mediante su cascada de agentes. Muestra un listado de fractales; al
 seleccionar uno se abre su detalle con el fractal dibujado y controles en vivo.
 
 Fractales disponibles: **árbol binario recursivo**, **triángulo de Sierpinski**, **alfombra de
-Sierpinski**, **helecho de Barnsley** y **curva de Koch**.
+Sierpinski**, **helecho de Barnsley**, **curva de Koch** y **conjunto de Julia**.
 
 ## Qué hace
-- **Lista de fractales**: catálogo con los cinco fractales.
+- **Lista de fractales**: catálogo con los seis fractales.
 - **Detalle**: título centrado, descripción breve, representación del fractal y, en la parte
   inferior, los controles que declara cada fractal (p. ej. el árbol: **ángulo**, **grosor** y
-  **longitud**, además de la profundidad; el helecho: **profundidad** y **grosor**).
+  **longitud**, además de la profundidad; el helecho y Julia: **profundidad** y **grosor**).
 - El árbol usa la **fórmula natural** de los árboles: cada rama se divide en dos y la
   longitud de cada generación es la anterior por un factor constante (autosemejanza).
+- El **conjunto de Julia** (relleno, `c = −0,835 − 0,2321i`) se calcula sobre una malla y se
+  dibuja como puntos. Para ese `c` el conjunto es casi de medida cero, así que se muestra
+  una vecindad (30 iteraciones). Aquí la profundidad es resolución, no recursión.
+- Modelo, controles y rangos de cada fractal: `shared/src/commonMain/kotlin/com/force/fractals/feature/fractals/README.md`.
 
 ## Stack
-Jetpack Compose · MVI · Clean Architecture (módulo único, slicing vertical) · Coroutines +
-Flow · Koin 4.2 · Navigation Compose type-safe · JUnit5 + MockK + Turbine · Compose UI Test.
+Kotlin Multiplatform · Compose Multiplatform · MVI · Clean Architecture (módulo único, slicing vertical) · Coroutines +
+Flow · Koin 4.2 · Navigation Compose type-safe · JUnit5 + MockK + Turbine · Compose UI Test
+(`runComposeUiTest`, en JVM).
 Versiones fijadas en `gradle/libs.versions.toml`. Detalle en `steering/tech-stack.md`.
 
 ## Cómo se construyó (cascada del framework)
-Artefactos producidos por cada agente, trazados en `pipeline/binary-tree-fractal.md`:
+Artefactos producidos por cada agente. El árbol binario (`pipeline/binary-tree-fractal.md`)
+pasó por toda la cascada; el triángulo de Sierpinski tiene spec y pipeline
+(`specs/sierpinski-triangle/`, `pipeline/sierpinski-triangle.md`) pero no informe de QA ni
+review. La alfombra, el helecho, Koch y Julia se añadieron siguiendo el checklist
+`.kiro/steering/adding-a-fractal.md`, sin spec propia.
 
 | Agente | Artefacto |
 |--------|-----------|
 | Arquitecto | `steering/`, `gradle/libs.versions.toml`, `core/` |
-| Product Owner | `specs/binary-tree-fractal/{requirements,design,tasks}.md` |
-| Developer (TDD) | `app/**` (código + tests unit/flow/UI) |
+| Product Owner | `specs/<fractal>/{requirements,design,tasks}.md` |
+| Developer (TDD) | `shared/**` (código + tests unit/flow/UI) |
 | Pair Reviewer | loop registrado en el pipeline |
 | QA | `qa/binary-tree-fractal-report.md` (los `e2e/` de Maestro se retiraron por ahora) |
 | PR Reviewer | `reviews/binary-tree-fractal.md` |
@@ -83,6 +92,8 @@ Cada fractal es un plugin (generador + textos) con un único punto de registro:
    `BarnsleyFernGenerator`) en `domain/geometry`.
 2. Añade sus strings `fractal_<nombre>_name` / `_description` / `_formula` (es + en).
 3. Suma un `FractalPlugin` a `FractalPlugins.all` (`feature/fractals/plugin`).
+4. Añade su `<Nombre>GeneratorTest`, actualiza `FractalPluginsTest` y documenta el fractal en
+   el README de la feature.
 
 Catálogo, registry y DI se derivan de esa lista. Detalle en
 `.kiro/steering/adding-a-fractal.md`.

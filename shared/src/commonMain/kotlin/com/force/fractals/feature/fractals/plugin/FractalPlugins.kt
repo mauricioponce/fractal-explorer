@@ -5,6 +5,7 @@ import com.force.fractals.resources.Res
 import com.force.fractals.resources.*
 import com.force.fractals.feature.fractals.domain.geometry.BarnsleyFernGenerator
 import com.force.fractals.feature.fractals.domain.geometry.BinaryTreeGenerator
+import com.force.fractals.feature.fractals.domain.geometry.JuliaSetGenerator
 import com.force.fractals.feature.fractals.domain.geometry.KochCurveGenerator
 import com.force.fractals.feature.fractals.domain.geometry.Segment
 import com.force.fractals.feature.fractals.domain.geometry.SierpinskiCarpetGenerator
@@ -46,6 +47,12 @@ internal object FractalPlugins {
             nameRes = Res.string.fractal_koch_curve_name,
             descriptionRes = Res.string.fractal_koch_curve_description,
             formulaRes = Res.string.fractal_koch_curve_formula,
+        ),
+        FractalPlugin(
+            generator = JuliaSetGenerator(),
+            nameRes = Res.string.fractal_julia_set_name,
+            descriptionRes = Res.string.fractal_julia_set_description,
+            formulaRes = Res.string.fractal_julia_set_formula,
         ),
     )
 

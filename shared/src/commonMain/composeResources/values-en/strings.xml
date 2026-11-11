@@ -44,6 +44,10 @@
     <string name="fractal_koch_curve_description">A segment is split into three thirds and the middle one is replaced by the two sides of an equilateral triangle. Repeating this on every segment makes the curve infinitely rough: its length grows without bound inside a bounded space.</string>
     <string name="fractal_koch_curve_formula">N(k) = 4^k   |   Length = (4/3)^k → ∞\nD = log(4) / log(3) ≈ 1.26186</string>
 
+    <string name="fractal_julia_set_name">Julia set</string>
+    <string name="fractal_julia_set_description">Filled Julia set of f(z) = z² + c with c = −0.835 − 0.2321i: the points of the complex plane whose orbit does not escape to infinity. It is computed on a grid; more depth means more resolution.</string>
+    <string name="fractal_julia_set_formula">z(n+1) = z(n)² + c   |   c = −0.835 − 0.2321i\nK(f) = { z0 : |z(n)| does not tend to ∞ }</string>
+
     <!-- states -->
     <string name="fractals_error_not_found">The requested fractal was not found.</string>
     <string name="fractals_error_unknown">An unexpected error occurred.</string>
