@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- app -->
+    <string name="app_title">Fractal Explorer</string>
+
+    <!-- fractals: listado -->
+    <string name="fractals_list_title">Fractales</string>
+    <string name="fractals_list_gallery_title">Galería de fractales</string>
+    <string name="fractals_list_item_icon_cd">Abrir %1$s</string>
+
+    <!-- fractals: detalle -->
+    <string name="fractals_detail_back_cd">Volver</string>
+    <string name="fractals_detail_canvas_cd">Representación del fractal %1$s</string>
+
+    <string name="fractals_detail_formula_label">Medida invariante</string>
+    <string name="fractals_detail_details_hide">Ocultar detalles</string>
+    <string name="fractals_detail_details_show">Ver detalles</string>
+    <string name="fractals_detail_controls_section">Parámetros</string>
+
+    <!-- fractals: controles -->
+    <string name="fractals_control_angle">Ángulo</string>
+    <string name="fractals_control_angle_value">%1$d°</string>
+    <string name="fractals_control_thickness">Grosor de línea</string>
+    <string name="fractals_control_thickness_value">%1$s dp</string>
+    <string name="fractals_control_length">Longitud de las ramas</string>
+    <string name="fractals_control_length_value">%1$d %</string>
+    <string name="fractals_control_depth">Profundidad de recursión</string>
+    <string name="fractals_control_depth_value">%1$d</string>
+
+    <!-- fractales concretos -->
+    <string name="fractal_binary_tree_name">Árbol binario recursivo</string>
+    <string name="fractal_binary_tree_description">Cada rama se divide en dos ramas hijas, rotadas un ángulo a cada lado. Con cada generación la longitud se reduce por un factor constante, siguiendo la proporción autosemejante de los árboles reales.</string>
+    <string name="fractal_binary_tree_formula">L(n) = L₀ · r^n   |   N(n) = 2^n\nr = razón de longitud · ±θ por rama</string>
+    <string name="fractal_sierpinski_triangle_name">Triángulo de Sierpinski</string>
+    <string name="fractal_sierpinski_triangle_description">Un triángulo equilátero se subdivide una y otra vez en tres triángulos más pequeños en sus esquinas, descartando el central. Al aumentar la profundidad aparece el patrón autosemejante característico.</string>
+    <string name="fractal_sierpinski_triangle_formula">N(k) = 3^k   |   Área = (3/4)^k → 0\nD = log(3) / log(2) ≈ 1.58496</string>
+    <string name="fractal_sierpinski_carpet_name">Alfombra de Sierpinski</string>
+    <string name="fractal_sierpinski_carpet_description">Un cuadrado se divide en una cuadrícula de 3×3 y se retira el cuadrado central; el proceso se repite en los ocho cuadrados restantes. Cada nivel añade huecos ocho veces más numerosos y tres veces más pequeños.</string>
+    <string name="fractal_sierpinski_carpet_formula">N(k) = 8^k   |   Área = (8/9)^k → 0\nD = log(8) / log(3) ≈ 1.89279</string>
+    <string name="fractal_barnsley_fern_name">Helecho de Barnsley</string>
+    <string name="fractal_barnsley_fern_description">Un sistema de funciones iteradas: se aplica una de cuatro transformaciones afines elegida al azar y los puntos visitados dibujan un helecho. Más profundidad significa más puntos y un trazo más denso.</string>
+    <string name="fractal_barnsley_fern_formula">x\' = a·x + b·y + e\ny\' = c·x + d·y + f\nIFS de 4 transformaciones afines · p = 0.01, 0.85, 0.07, 0.07</string>
+    <string name="fractal_koch_curve_name">Curva de Koch</string>
+    <string name="fractal_koch_curve_description">Un segmento se divide en tres tercios y el central se sustituye por los dos lados de un triángulo equilátero. Al repetir el proceso en cada segmento la curva se vuelve infinitamente rugosa: su longitud crece sin límite dentro de un espacio acotado.</string>
+    <string name="fractal_koch_curve_formula">N(k) = 4^k   |   Longitud = (4/3)^k → ∞\nD = log(4) / log(3) ≈ 1.26186</string>
+
+    <!-- estados -->
+    <string name="fractals_error_not_found">No se encontró el fractal solicitado.</string>
+    <string name="fractals_error_unknown">Ocurrió un error inesperado.</string>
+    <string name="fractals_empty">No hay fractales disponibles.</string>
+</resources>

@@ -1,0 +1,3 @@
+# Copia este archivo a local.properties y ajusta la ruta del SDK de Android.
+# local.properties NO se versiona (ver .gitignore).
+sdk.dir=/home/thano/Android/Sdk

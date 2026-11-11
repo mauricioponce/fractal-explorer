@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- app -->
+    <string name="app_title">Fractal Explorer</string>
+
+    <!-- fractals: list -->
+    <string name="fractals_list_title">Fractals</string>
+    <string name="fractals_list_gallery_title">Fractal gallery</string>
+    <string name="fractals_list_item_icon_cd">Open %1$s</string>
+
+    <!-- fractals: detail -->
+    <string name="fractals_detail_back_cd">Back</string>
+    <string name="fractals_detail_canvas_cd">Rendering of the %1$s fractal</string>
+
+    <string name="fractals_detail_formula_label">Invariant measure</string>
+    <string name="fractals_detail_details_hide">Hide details</string>
+    <string name="fractals_detail_details_show">Show details</string>
+    <string name="fractals_detail_controls_section">Parameters</string>
+    <!-- fractals: controls -->
+    <string name="fractals_control_angle">Angle</string>
+    <string name="fractals_control_angle_value">%1$d°</string>
+    <string name="fractals_control_thickness">Line thickness</string>
+    <string name="fractals_control_thickness_value">%1$s dp</string>
+    <string name="fractals_control_length">Branch length</string>
+    <string name="fractals_control_length_value">%1$d %</string>
+    <string name="fractals_control_depth">Recursion depth</string>
+    <string name="fractals_control_depth_value">%1$d</string>
+
+    <!-- concrete fractals -->
+    <string name="fractal_binary_tree_name">Recursive binary tree</string>
+    <string name="fractal_binary_tree_description">Each branch splits into two child branches, each rotated by an angle to one side. With every generation the length shrinks by a constant factor, following the self-similar proportion of real trees.</string>
+    <string name="fractal_binary_tree_formula">L(n) = L₀ · r^n   |   N(n) = 2^n\nr = length ratio · ±θ per branch</string>
+    <string name="fractal_sierpinski_triangle_name">Sierpinski triangle</string>
+    <string name="fractal_sierpinski_triangle_description">An equilateral triangle is subdivided again and again into three smaller triangles at its corners, dropping the middle one. Increasing the depth reveals the characteristic self-similar pattern.</string>
+    <string name="fractal_sierpinski_triangle_formula">N(k) = 3^k   |   Area = (3/4)^k → 0\nD = log(3) / log(2) ≈ 1.58496</string>
+    <string name="fractal_sierpinski_carpet_name">Sierpinski carpet</string>
+    <string name="fractal_sierpinski_carpet_description">A square is divided into a 3×3 grid and the central square is removed; the process repeats on the remaining eight squares. Each level adds holes that are eight times more numerous and three times smaller.</string>
+    <string name="fractal_sierpinski_carpet_formula">N(k) = 8^k   |   Area = (8/9)^k → 0\nD = log(8) / log(3) ≈ 1.89279</string>
+    <string name="fractal_barnsley_fern_name">Barnsley fern</string>
+    <string name="fractal_barnsley_fern_description">An iterated function system: one of four affine transformations is picked at random and the visited points draw a fern. More depth means more points and a denser drawing.</string>
+    <string name="fractal_barnsley_fern_formula">x\' = a·x + b·y + e\ny\' = c·x + d·y + f\nIFS of 4 affine transforms · p = 0.01, 0.85, 0.07, 0.07</string>
+    <string name="fractal_koch_curve_name">Koch curve</string>
+    <string name="fractal_koch_curve_description">A segment is split into three thirds and the middle one is replaced by the two sides of an equilateral triangle. Repeating this on every segment makes the curve infinitely rough: its length grows without bound inside a bounded space.</string>
+    <string name="fractal_koch_curve_formula">N(k) = 4^k   |   Length = (4/3)^k → ∞\nD = log(4) / log(3) ≈ 1.26186</string>
+
+    <!-- states -->
+    <string name="fractals_error_not_found">The requested fractal was not found.</string>
+    <string name="fractals_error_unknown">An unexpected error occurred.</string>
+    <string name="fractals_empty">No fractals available.</string>
+</resources>
