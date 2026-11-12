@@ -38,12 +38,12 @@ class FractalPluginsTest {
     }
 
     @Test
-    @DisplayName("el catálogo incluye los seis fractales actuales")
+    @DisplayName("el catálogo incluye los siete fractales actuales")
     fun containsKnownFractals() {
         assertEquals(
             listOf(
                 "binary-tree", "sierpinski-triangle", "sierpinski-carpet", "barnsley-fern", "koch-curve",
-                "julia-set",
+                "julia-set", "mandelbrot-set",
             ),
             plugins.map { it.id },
         )

@@ -7,6 +7,7 @@ import com.force.fractals.feature.fractals.domain.geometry.BarnsleyFernGenerator
 import com.force.fractals.feature.fractals.domain.geometry.BinaryTreeGenerator
 import com.force.fractals.feature.fractals.domain.geometry.JuliaSetGenerator
 import com.force.fractals.feature.fractals.domain.geometry.KochCurveGenerator
+import com.force.fractals.feature.fractals.domain.geometry.MandelbrotSetGenerator
 import com.force.fractals.feature.fractals.domain.geometry.Segment
 import com.force.fractals.feature.fractals.domain.geometry.SierpinskiCarpetGenerator
 import com.force.fractals.feature.fractals.domain.geometry.SierpinskiTriangleGenerator
@@ -53,6 +54,12 @@ internal object FractalPlugins {
             nameRes = Res.string.fractal_julia_set_name,
             descriptionRes = Res.string.fractal_julia_set_description,
             formulaRes = Res.string.fractal_julia_set_formula,
+        ),
+        FractalPlugin(
+            generator = MandelbrotSetGenerator(),
+            nameRes = Res.string.fractal_mandelbrot_set_name,
+            descriptionRes = Res.string.fractal_mandelbrot_set_description,
+            formulaRes = Res.string.fractal_mandelbrot_set_formula,
         ),
     )
 

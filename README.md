@@ -4,19 +4,30 @@ App multiplataforma (Android y Desktop) de ejemplo generada **aplicando el frame
 Agentic Forge** mediante su cascada de agentes. Muestra un listado de fractales; al
 seleccionar uno se abre su detalle con el fractal dibujado y controles en vivo.
 
-Fractales disponibles: **árbol binario recursivo**, **triángulo de Sierpinski**, **alfombra de
-Sierpinski**, **helecho de Barnsley**, **curva de Koch** y **conjunto de Julia**.
+## Fractales disponibles
+
+| Fractal | Tipo | Controles |
+|---------|------|-----------|
+| Árbol binario recursivo | Recursivo (ramas) | ángulo, grosor, longitud, profundidad |
+| Triángulo de Sierpinski | Recursivo (subdivisión) | profundidad, grosor |
+| Alfombra de Sierpinski | Recursivo (subdivisión) | profundidad, grosor |
+| Helecho de Barnsley | IFS (puntos aleatorios con semilla fija) | profundidad (nº de puntos), grosor |
+| Curva de Koch | Recursivo (segmentos) | profundidad, grosor |
+| Conjunto de Julia (`c = −0,835 − 0,2321i`) | Tiempo de escape (malla) | profundidad (resolución), grosor |
+| Conjunto de Mandelbrot (`z² + c`) | Tiempo de escape (malla) | profundidad (resolución), grosor |
 
 ## Qué hace
-- **Lista de fractales**: catálogo con los seis fractales.
+- **Lista de fractales**: catálogo con los siete fractales.
 - **Detalle**: título centrado, descripción breve, representación del fractal y, en la parte
   inferior, los controles que declara cada fractal (p. ej. el árbol: **ángulo**, **grosor** y
-  **longitud**, además de la profundidad; el helecho y Julia: **profundidad** y **grosor**).
+  **longitud**, además de la profundidad; el helecho, Julia y Mandelbrot: **profundidad** y **grosor**).
 - El árbol usa la **fórmula natural** de los árboles: cada rama se divide en dos y la
   longitud de cada generación es la anterior por un factor constante (autosemejanza).
 - El **conjunto de Julia** (relleno, `c = −0,835 − 0,2321i`) se calcula sobre una malla y se
   dibuja como puntos. Para ese `c` el conjunto es casi de medida cero, así que se muestra
   una vecindad (30 iteraciones). Aquí la profundidad es resolución, no recursión.
+- El **conjunto de Mandelbrot** (`z → z² + c`, `z₀ = 0`) usa el mismo enfoque de malla y
+  puntos, pero aquí sí tiene área: los puntos son `c`, no `z₀`.
 - Modelo, controles y rangos de cada fractal: `shared/src/commonMain/kotlin/com/force/fractals/feature/fractals/README.md`.
 
 ## Stack
@@ -29,7 +40,7 @@ Versiones fijadas en `gradle/libs.versions.toml`. Detalle en `steering/tech-stac
 Artefactos producidos por cada agente. El árbol binario (`pipeline/binary-tree-fractal.md`)
 pasó por toda la cascada; el triángulo de Sierpinski tiene spec y pipeline
 (`specs/sierpinski-triangle/`, `pipeline/sierpinski-triangle.md`) pero no informe de QA ni
-review. La alfombra, el helecho, Koch y Julia se añadieron siguiendo el checklist
+review. La alfombra, el helecho, Koch, Julia y Mandelbrot se añadieron siguiendo el checklist
 `.kiro/steering/adding-a-fractal.md`, sin spec propia.
 
 | Agente | Artefacto |

@@ -48,6 +48,10 @@
     <string name="fractal_julia_set_description">Filled Julia set of f(z) = z² + c with c = −0.835 − 0.2321i: the points of the complex plane whose orbit does not escape to infinity. It is computed on a grid; more depth means more resolution.</string>
     <string name="fractal_julia_set_formula">z(n+1) = z(n)² + c   |   c = −0.835 − 0.2321i\nK(f) = { z0 : |z(n)| does not tend to ∞ }</string>
 
+    <string name="fractal_mandelbrot_set_name">Mandelbrot set</string>
+    <string name="fractal_mandelbrot_set_description">The points c of the complex plane for which the orbit of z = z² + c, starting at z = 0, does not escape to infinity. It is the map of all Julia sets. It is computed on a grid; more depth means more resolution.</string>
+    <string name="fractal_mandelbrot_set_formula">z(n+1) = z(n)² + c   |   z(0) = 0\nM = { c : |z(n)| does not tend to ∞ }</string>
+
     <!-- states -->
     <string name="fractals_error_not_found">The requested fractal was not found.</string>
     <string name="fractals_error_unknown">An unexpected error occurred.</string>

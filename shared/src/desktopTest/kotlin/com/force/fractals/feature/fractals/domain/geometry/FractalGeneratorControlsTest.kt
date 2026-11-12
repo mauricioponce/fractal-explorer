@@ -101,6 +101,15 @@ class FractalGeneratorControlsTest {
     }
 
     @Test
+    @DisplayName("Mandelbrot recorta la profundidad a 5 y queda acotado a una malla de 300 × 300")
+    fun mandelbrotClampsAndIsFinite() {
+        val mandelbrot = MandelbrotSetGenerator()
+        val params = mandelbrot.withControl(mandelbrot.defaultParameters, FractalControl.DEPTH, 99f)
+        assertEquals(5, params.recursionDepth)
+        assertTrue(mandelbrot.generate(params).size <= 300 * 300)
+    }
+
+    @Test
     @DisplayName("la misma petición de profundidad se recorta distinto según el fractal")
     fun sameRequestClampsPerFractal() {
         val base = FractalParameters()

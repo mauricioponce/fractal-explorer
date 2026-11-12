@@ -9,6 +9,7 @@ el fractal dibujado y controles en vivo. Fractales disponibles:
 - **Helecho de Barnsley**
 - **Curva de Koch**
 - **Conjunto de Julia** (relleno, c = −0,835 − 0,2321i)
+- **Conjunto de Mandelbrot** (z → z² + c, z₀ = 0)
 
 ## Flujos
 1. **Lista** (`FractalListScreen`): carga el catálogo vía `GetFractals`. Tocar un item emite
@@ -30,11 +31,12 @@ muestra esos sliders.
 | Helecho de Barnsley | profundidad (nº de puntos), grosor (tamaño del punto) |
 | Curva de Koch | profundidad, grosor |
 | Conjunto de Julia | profundidad (resolución de la malla), grosor (tamaño del punto) |
+| Conjunto de Mandelbrot | profundidad (resolución de la malla), grosor (tamaño del punto) |
 
 ## Arquitectura (Clean + slicing vertical)
 ```
 domain/      Fractal, FractalControl, ControlSpec, FractalParameters, Segment,
-             FractalGenerator (+ BinaryTree/Sierpinski/Carpet/BarnsleyFern/Koch/JuliaSet), FractalGeneratorRegistry,
+             FractalGenerator (+ BinaryTree/Sierpinski/Carpet/BarnsleyFern/Koch/JuliaSet/MandelbrotSet), FractalGeneratorRegistry,
              FractalRepository (interfaz), GetFractals, GetFractal      ← Kotlin puro
 data/        InMemoryFractalCatalogDataSource, FractalRepositoryImpl    ← mapea a AppError
 plugin/       FractalPlugin + FractalPlugins (único registro de fractales)
@@ -91,6 +93,17 @@ di/          fractalsModule (Koin)
   (`f(−z) = f(z)`). Determinista y acotada: máx. 300 × 300 celdas × 30 iteraciones.
 - La profundidad es resolución, no recursión; el grosor debería acompañarla para que el
   conjunto no se vea punteado.
+## Modelo del conjunto de Mandelbrot
+- Los `c` cuya órbita `zₙ₊₁ = zₙ² + c`, con `z₀ = 0`, no escapa (|z| > 2). Es el mapa de los
+  conjuntos de Julia: en Julia `c` es fijo y varía `z₀`; aquí `z₀` es fijo y varía `c`.
+- Misma técnica que Julia: malla de `60 × profundidad` celdas por lado en la ventana
+  `[−2; 1] × [−1,5; 1,5]`, 50 iteraciones, un punto (`Segment` degenerado) por celda dentro.
+  A diferencia de Julia con `c = −0,835 − 0,2321i`, el conjunto sí tiene área (≈ 17 % de la
+  ventana, ≈ 15 000 puntos a profundidad 5), así que se ve relleno.
+- `depth` del segmento es la **banda horizontal** (0–7) de la parte real de `c`.
+- Malla calculada desde enteros: exactamente simétrica respecto al eje real. Determinista y
+  acotada (máx. 300 × 300 celdas × 50 iteraciones).
+
 Todos los generadores emiten `Segment`s en coordenadas normalizadas `[0, 1]`, así que el
 renderer (`FractalCanvas`) es el mismo. El dominio no conoce píxeles → unit-testable.
 
@@ -125,7 +138,8 @@ verdad de ese fractal:
 La profundidad difiere porque el coste difiere: el árbol crece como 2ⁿ (máx. 2047
 segmentos), Sierpinski como 3ⁿ (máx. 6561), la alfombra como 8ⁿ (máx. 18 725) y el
 helecho de forma lineal (máx. 20 000 puntos), Koch como 4ⁿ (máx. 16 384) y Julia como
-(60·n)² celdas (máx. 90 000 celdas evaluadas; los puntos dibujados son una fracción).
+(60·n)² celdas (máx. 90 000 celdas evaluadas; los puntos dibujados son una fracción:
+unos 15 000 en Mandelbrot, muchos menos en Julia).
 
 ## Cómo se testea
 - **Unit (JVM, JUnit5 + MockK)**: `BinaryTreeGeneratorTest`, `SierpinskiTriangleGeneratorTest`
@@ -133,6 +147,8 @@ helecho de forma lineal (máx. 20 000 puntos), Koch como 4ⁿ (máx. 16 384) y J
   `BarnsleyFernGeneratorTest` (nº de puntos, rango [0, 1], determinismo),
   `KochCurveGeneratorTest` (4ⁿ segmentos, continuidad, longitud (4/3)ⁿ, límites),
   `JuliaSetGeneratorTest` (no vacío, simetría central, disco inscrito, determinismo, bandas),
+  `MandelbrotSetGeneratorTest` (área ≈ 17 %, simetría respecto al eje real, origen dentro,
+  determinismo, bandas),
   `FractalPluginsTest` (ids únicos, catálogo y textos derivados del plugin),
   `FractalGeneratorControlsTest` (rangos y recortes por fractal), `GetFractal(s)Test`, `FractalRepositoryImplTest`,
   `FractalParametersTest` (rangos, profundidad), `KoinGraphTest` (grafo DI).

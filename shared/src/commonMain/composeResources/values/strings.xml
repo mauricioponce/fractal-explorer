@@ -48,6 +48,9 @@
     <string name="fractal_julia_set_name">Conjunto de Julia</string>
     <string name="fractal_julia_set_description">Conjunto de Julia relleno de f(z) = z² + c con c = −0,835 − 0,2321i: los puntos del plano complejo cuya órbita no escapa al infinito. Se calcula sobre una malla; más profundidad significa más resolución.</string>
     <string name="fractal_julia_set_formula">z(n+1) = z(n)² + c   |   c = −0.835 − 0.2321i\nK(f) = { z0 : |z(n)| no tiende a ∞ }</string>
+    <string name="fractal_mandelbrot_set_name">Conjunto de Mandelbrot</string>
+    <string name="fractal_mandelbrot_set_description">Los puntos c del plano complejo para los que la órbita de z = z² + c, partiendo de z = 0, no escapa al infinito. Es el mapa de todos los conjuntos de Julia. Se calcula sobre una malla; más profundidad significa más resolución.</string>
+    <string name="fractal_mandelbrot_set_formula">z(n+1) = z(n)² + c   |   z(0) = 0\nM = { c : |z(n)| no tiende a ∞ }</string>
     <!-- estados -->
     <string name="fractals_error_not_found">No se encontró el fractal solicitado.</string>
     <string name="fractals_error_unknown">Ocurrió un error inesperado.</string>
