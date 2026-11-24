@@ -29,7 +29,7 @@
 
     <!-- concrete fractals -->
     <string name="fractal_binary_tree_name">Recursive binary tree</string>
-    <string name="fractal_binary_tree_description">Each branch splits into two child branches, each rotated by an angle to one side. With every generation the length shrinks by a constant factor, following the self-similar proportion of real trees.</string>
+    <string name="fractal_binary_tree_description">Each branch splits into two child branches, each rotated by an angle to one side. With every generation the length shrinks by a constant factor, following the self-similar proportion of real trees. Thickness follows Leonardo da Vinci's rule: when a branch splits, the cross-section areas of the two children add up to that of the parent, as in nature.</string>
     <string name="fractal_binary_tree_formula">L(n) = L₀ · r^n   |   N(n) = 2^n\nr = length ratio · ±θ per branch</string>
     <string name="fractal_sierpinski_triangle_name">Sierpinski triangle</string>
     <string name="fractal_sierpinski_triangle_description">An equilateral triangle is subdivided again and again into three smaller triangles at its corners, dropping the middle one. Increasing the depth reveals the characteristic self-similar pattern.</string>

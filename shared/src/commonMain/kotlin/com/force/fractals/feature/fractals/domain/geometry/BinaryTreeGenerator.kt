@@ -95,8 +95,9 @@ class BinaryTreeGenerator : FractalGenerator {
         val endX = x + cos(direction) * length
         val endY = y + sin(direction) * length
 
-        // El grosor decrece de forma natural por generación.
-        val widthFactor = max(MIN_WIDTH_FACTOR, ratio.pow(depth)).toFloat()
+        // Regla de Leonardo da Vinci: la suma de las áreas de sección de las dos hijas iguala
+        // la de la rama madre (d² = 2·d_hija²), así que cada generación mide 1/√2 de la anterior.
+        val widthFactor = max(MIN_WIDTH_FACTOR, CHILD_WIDTH_RATIO.pow(depth)).toFloat()
 
         out.add(
             Segment(
@@ -121,6 +122,9 @@ class BinaryTreeGenerator : FractalGenerator {
 
         /** Umbral por debajo del cual no vale la pena seguir ramificando (CB-2). */
         private const val MIN_LENGTH = 0.001
+
+        /** Razón de grosor entre una rama y su madre al dividirse en dos: 1/√2 (regla de Leonardo). */
+        const val CHILD_WIDTH_RATIO = 0.7071067811865476
 
         /** Grosor relativo mínimo para que las ramas finas sigan siendo visibles. */
         private const val MIN_WIDTH_FACTOR = 0.08

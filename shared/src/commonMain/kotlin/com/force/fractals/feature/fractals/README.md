@@ -48,7 +48,10 @@ di/          fractalsModule (Koin)
 - El tronco parte de la base central (`0.5, 1.0`) y crece hacia arriba (y decreciente).
 - Cada rama se divide en **dos** hijas, rotadas `±ángulo` respecto al padre.
 - `childLength = parentLength * lengthRatio` por generación (autosemejanza de los árboles).
-- El grosor decae por generación a partir del grosor base.
+- El grosor sigue la **regla de Leonardo da Vinci**: al dividirse en dos, la suma de las áreas
+  de sección de las hijas iguala la de la madre, así que `width(n) = width₀ · (1/√2)^n`
+  (con un mínimo relativo de 0,08 para que las ramas finas sigan visibles). Es independiente
+  de `lengthRatio`.
 - Recursión acotada por `recursionDepth` y por una longitud mínima (sin recursión infinita).
 
 ## Modelo del triángulo de Sierpinski

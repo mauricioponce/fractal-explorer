@@ -30,7 +30,7 @@
 
     <!-- fractales concretos -->
     <string name="fractal_binary_tree_name">Árbol binario recursivo</string>
-    <string name="fractal_binary_tree_description">Cada rama se divide en dos ramas hijas, rotadas un ángulo a cada lado. Con cada generación la longitud se reduce por un factor constante, siguiendo la proporción autosemejante de los árboles reales.</string>
+    <string name="fractal_binary_tree_description">Cada rama se divide en dos ramas hijas, rotadas un ángulo a cada lado. Con cada generación la longitud se reduce por un factor constante, siguiendo la proporción autosemejante de los árboles reales. El grosor sigue la regla de Leonardo da Vinci: al dividirse, la suma de las áreas de las dos ramas hijas iguala la de la rama madre, como en la naturaleza.</string>
     <string name="fractal_binary_tree_formula">L(n) = L₀ · r^n   |   N(n) = 2^n\nr = razón de longitud · ±θ por rama</string>
     <string name="fractal_sierpinski_triangle_name">Triángulo de Sierpinski</string>
     <string name="fractal_sierpinski_triangle_description">Un triángulo equilátero se subdivide una y otra vez en tres triángulos más pequeños en sus esquinas, descartando el central. Al aumentar la profundidad aparece el patrón autosemejante característico.</string>
