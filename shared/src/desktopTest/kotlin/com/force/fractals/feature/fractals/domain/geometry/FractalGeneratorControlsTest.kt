@@ -122,12 +122,12 @@ class FractalGeneratorControlsTest {
     }
 
     @Test
-    @DisplayName("el ángulo del árbol llega a 210° y se recorta ahí")
-    fun treeAngleRangeGoesTo210() {
-        assertEquals(10f..210f, tree.spec(FractalControl.ANGLE).range)
-        assertEquals(210f, tree.withControl(tree.defaultParameters, FractalControl.ANGLE, 999f).angleDegrees)
-        // A 210° la geometría sigue siendo finita y válida (sin NaN).
-        val segments = tree.generate(tree.withControl(tree.defaultParameters, FractalControl.ANGLE, 210f))
+    @DisplayName("el ángulo del árbol va de 0° a 360° y se recorta ahí")
+    fun treeAngleRangeIs0To360() {
+        assertEquals(0f..360f, tree.spec(FractalControl.ANGLE).range)
+        assertEquals(360f, tree.withControl(tree.defaultParameters, FractalControl.ANGLE, 999f).angleDegrees)
+        // A 360° la geometría sigue siendo finita y válida (sin NaN).
+        val segments = tree.generate(tree.withControl(tree.defaultParameters, FractalControl.ANGLE, 360f))
         assertTrue(segments.isNotEmpty())
         assertTrue(segments.all { it.endX.isFinite() && it.endY.isFinite() })
     }

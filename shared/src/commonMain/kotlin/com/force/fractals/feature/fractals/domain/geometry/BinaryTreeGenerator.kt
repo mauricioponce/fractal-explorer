@@ -32,7 +32,7 @@ class BinaryTreeGenerator : FractalGenerator {
      * (máx. 2047 segmentos), a diferencia de Sierpinski que crece como 3ⁿ.
      */
     override val controls: List<ControlSpec> = listOf(
-        ControlSpec(FractalControl.ANGLE, range = 10f..210f, defaultValue = 28f),
+        ControlSpec(FractalControl.ANGLE, range = 0f..360f, defaultValue = 28f),
         ControlSpec(FractalControl.THICKNESS, range = 1f..12f, defaultValue = 6f),
         ControlSpec(FractalControl.LENGTH, range = 0.50f..0.80f, defaultValue = 0.70f),
         ControlSpec(FractalControl.DEPTH, range = 1f..10f, defaultValue = 8f, discrete = true),

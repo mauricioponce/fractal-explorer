@@ -134,7 +134,7 @@ verdad de ese fractal:
 
 | Control | Árbol binario | Triángulo de Sierpinski | Alfombra | Helecho | Koch |
 |---------|---------------|-------------------------|----------|---------|------|
-| Ángulo | 10°–210° (28°) | — | — | — | — |
+| Ángulo | 0°–360° (28°) | — | — | — | — |
 | Grosor | 1–12 dp (6) | 1–12 dp (3) | 1–6 dp (2) | 1–6 dp (1,5) | 1–8 dp (2) |
 | Longitud (ratio) | 50%–80% (70%) | — | — | — | — |
 | Profundidad | 1–10 (8) | 1–7 (5) | 1–5 (4) | 1–5 (3) | 1–7 (4) |
