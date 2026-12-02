@@ -131,6 +131,26 @@ class FractalDetailScreenTest {
     }
 
     @Test
+    fun tappingSameIconTwice_closesSlider_andOtherIconSwitchesIt() = runComposeUiTest {
+        setContent {
+            FractalExplorerTheme {
+                FractalDetailScreen(state = contentState(), onIntent = {})
+            }
+        }
+        val angle = DetailTestTags.controlIcon(FractalControl.ANGLE)
+
+        onNodeWithTag(angle).performClick()
+        onNodeWithTag(DetailTestTags.ANGLE_SLIDER).assertIsDisplayed()
+
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.LENGTH)).performClick()
+        onNodeWithTag(DetailTestTags.ANGLE_SLIDER).assertDoesNotExist()
+        onNodeWithTag(DetailTestTags.LENGTH_SLIDER).assertIsDisplayed()
+
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.LENGTH)).performClick()
+        onNodeWithTag(DetailTestTags.LENGTH_SLIDER).assertDoesNotExist()
+    }
+
+    @Test
     fun showsError_whenStateHasError() = runComposeUiTest {
         setContent {
             FractalExplorerTheme {
