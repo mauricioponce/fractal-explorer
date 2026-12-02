@@ -32,6 +32,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
@@ -135,7 +136,7 @@ private fun DetailHeader(
     formulaRes: org.jetbrains.compose.resources.StringResource?,
     descriptionRes: org.jetbrains.compose.resources.StringResource?,
 ) {
-    var expanded by rememberSaveable { mutableStateOf(true) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
     if (descriptionRes == null) return
     SectionCard {
         Column {
@@ -231,74 +232,113 @@ private fun Controls(
     parameters: FractalParameters,
     onIntent: (FractalDetailIntent) -> Unit,
 ) {
+    // Un icono por parámetro; el slider del seleccionado se abre debajo. Sin selección,
+    // solo se ve la fila de iconos y el fractal ocupa el resto de la pantalla.
+    var selectedName by rememberSaveable { mutableStateOf<String?>(null) }
+    val selected = controls.firstOrNull { it.control.name == selectedName }
     SectionCard(modifier = Modifier.fillMaxWidth().testTag(DetailTestTags.CONTROLS)) {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(
-            text = stringResource(Res.string.fractals_detail_controls_section).uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        // Rango y pasos de cada slider salen del ControlSpec del fractal, no de constantes
-        // globales: cada fractal es dueño de sus límites.
-        controls.forEach { spec ->
-            when (spec.control) {
-                FractalControl.ANGLE -> LabeledSlider(
-                    label = stringResource(Res.string.fractals_control_angle),
-                    value = parameters.angleDegrees,
-                    valueLabel = stringResource(
-                        Res.string.fractals_control_angle_value,
-                        parameters.angleDegrees.roundToInt(),
-                    ),
-                    spec = spec,
-                    testTag = DetailTestTags.ANGLE_SLIDER,
-                    onValueChange = { onIntent(FractalDetailIntent.AngleChanged(it)) },
-                )
-
-                FractalControl.THICKNESS -> LabeledSlider(
-                    label = stringResource(Res.string.fractals_control_thickness),
-                    value = parameters.branchThicknessDp,
-                    valueLabel = stringResource(
-                        Res.string.fractals_control_thickness_value,
-                        formatOneDecimal(parameters.branchThicknessDp),
-                    ),
-                    spec = spec,
-                    testTag = DetailTestTags.THICKNESS_SLIDER,
-                    onValueChange = { onIntent(FractalDetailIntent.ThicknessChanged(it)) },
-                )
-
-                FractalControl.LENGTH -> LabeledSlider(
-                    label = stringResource(Res.string.fractals_control_length),
-                    value = parameters.lengthRatio,
-                    valueLabel = stringResource(
-                        Res.string.fractals_control_length_value,
-                        (parameters.lengthRatio * 100).roundToInt(),
-                    ),
-                    spec = spec,
-                    testTag = DetailTestTags.LENGTH_SLIDER,
-                    onValueChange = { onIntent(FractalDetailIntent.LengthRatioChanged(it)) },
-                )
-
-                FractalControl.DEPTH -> LabeledSlider(
-                    label = stringResource(Res.string.fractals_control_depth),
-                    value = parameters.recursionDepth.toFloat(),
-                    valueLabel = stringResource(
-                        Res.string.fractals_control_depth_value,
-                        parameters.recursionDepth,
-                    ),
-                    spec = spec,
-                    testTag = DetailTestTags.DEPTH_SLIDER,
-                    onValueChange = { onIntent(FractalDetailIntent.DepthChanged(it.roundToInt())) },
-                )
-
-
-
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                controls.forEach { spec ->
+                    val isSelected = spec == selected
+                    val label = controlLabel(spec.control)
+                    IconButton(
+                        onClick = { selectedName = if (isSelected) null else spec.control.name },
+                        colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = if (isSelected) {
+                                MaterialTheme.colorScheme.surfaceContainerHigh
+                            } else {
+                                Color.Transparent
+                            },
+                            contentColor = if (isSelected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        ),
+                        modifier = Modifier.testTag(DetailTestTags.controlIcon(spec.control)),
+                    ) {
+                        Icon(imageVector = spec.control.icon, contentDescription = label)
+                    }
+                }
             }
+            // Rango y pasos del slider salen del ControlSpec del fractal, no de constantes
+            // globales: cada fractal es dueño de sus límites.
+            if (selected != null) ControlSlider(selected, parameters, onIntent)
         }
     }
+}
+
+@Composable
+private fun controlLabel(control: FractalControl): String = stringResource(
+    when (control) {
+        FractalControl.ANGLE -> Res.string.fractals_control_angle
+        FractalControl.THICKNESS -> Res.string.fractals_control_thickness
+        FractalControl.LENGTH -> Res.string.fractals_control_length
+        FractalControl.DEPTH -> Res.string.fractals_control_depth
+    },
+)
+
+@Composable
+private fun ControlSlider(
+    spec: ControlSpec,
+    parameters: FractalParameters,
+    onIntent: (FractalDetailIntent) -> Unit,
+) {
+    when (spec.control) {
+        FractalControl.ANGLE -> LabeledSlider(
+            label = stringResource(Res.string.fractals_control_angle),
+            value = parameters.angleDegrees,
+            valueLabel = stringResource(
+                Res.string.fractals_control_angle_value,
+                parameters.angleDegrees.roundToInt(),
+            ),
+            spec = spec,
+            testTag = DetailTestTags.ANGLE_SLIDER,
+            onValueChange = { onIntent(FractalDetailIntent.AngleChanged(it)) },
+        )
+
+        FractalControl.THICKNESS -> LabeledSlider(
+            label = stringResource(Res.string.fractals_control_thickness),
+            value = parameters.branchThicknessDp,
+            valueLabel = stringResource(
+                Res.string.fractals_control_thickness_value,
+                formatOneDecimal(parameters.branchThicknessDp),
+            ),
+            spec = spec,
+            testTag = DetailTestTags.THICKNESS_SLIDER,
+            onValueChange = { onIntent(FractalDetailIntent.ThicknessChanged(it)) },
+        )
+
+        FractalControl.LENGTH -> LabeledSlider(
+            label = stringResource(Res.string.fractals_control_length),
+            value = parameters.lengthRatio,
+            valueLabel = stringResource(
+                Res.string.fractals_control_length_value,
+                (parameters.lengthRatio * 100).roundToInt(),
+            ),
+            spec = spec,
+            testTag = DetailTestTags.LENGTH_SLIDER,
+            onValueChange = { onIntent(FractalDetailIntent.LengthRatioChanged(it)) },
+        )
+
+        FractalControl.DEPTH -> LabeledSlider(
+            label = stringResource(Res.string.fractals_control_depth),
+            value = parameters.recursionDepth.toFloat(),
+            valueLabel = stringResource(
+                Res.string.fractals_control_depth_value,
+                parameters.recursionDepth,
+            ),
+            spec = spec,
+            testTag = DetailTestTags.DEPTH_SLIDER,
+            onValueChange = { onIntent(FractalDetailIntent.DepthChanged(it.roundToInt())) },
+        )
     }
 }
 
@@ -371,6 +411,7 @@ internal object DetailTestTags {
     const val DESCRIPTION_TOGGLE = "fractal_detail_description_toggle"
     const val CANVAS = "fractal_detail_canvas"
     const val CONTROLS = "fractal_detail_controls"
+    fun controlIcon(control: FractalControl) = "fractal_detail_control_icon_${control.name}"
     const val ANGLE_SLIDER = "fractal_detail_angle_slider"
     const val THICKNESS_SLIDER = "fractal_detail_thickness_slider"
     const val LENGTH_SLIDER = "fractal_detail_length_slider"

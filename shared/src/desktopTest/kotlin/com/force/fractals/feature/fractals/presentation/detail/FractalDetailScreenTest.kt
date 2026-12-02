@@ -7,6 +7,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
 import com.force.fractals.resources.Res
@@ -14,6 +15,7 @@ import com.force.fractals.resources.*
 import com.force.fractals.core.ui.theme.FractalExplorerTheme
 import com.force.fractals.feature.fractals.domain.geometry.BinaryTreeGenerator
 import com.force.fractals.feature.fractals.domain.geometry.SierpinskiTriangleGenerator
+import com.force.fractals.feature.fractals.domain.model.FractalControl
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -56,6 +58,8 @@ class FractalDetailScreenTest {
             }
         }
 
+        onNodeWithTag(DetailTestTags.DESCRIPTION).assertDoesNotExist()
+        onNodeWithTag(DetailTestTags.DESCRIPTION_TOGGLE).performClick()
         onNodeWithTag(DetailTestTags.DESCRIPTION).assertIsDisplayed()
         onNodeWithTag(DetailTestTags.CANVAS).assertIsDisplayed()
         onNodeWithTag(DetailTestTags.CONTROLS).assertIsDisplayed()
@@ -69,6 +73,8 @@ class FractalDetailScreenTest {
             }
         }
 
+        onNodeWithTag(DetailTestTags.FORMULA).assertDoesNotExist()
+        onNodeWithTag(DetailTestTags.DESCRIPTION_TOGGLE).performClick()
         onNodeWithTag(DetailTestTags.FORMULA).assertIsDisplayed()
         onNodeWithText("D = log(3) / log(2) ≈ 1.58496", substring = true).assertIsDisplayed()
     }
@@ -81,10 +87,15 @@ class FractalDetailScreenTest {
             }
         }
 
-        onNodeWithTag(DetailTestTags.ANGLE_SLIDER).assertIsDisplayed()
-        onNodeWithTag(DetailTestTags.THICKNESS_SLIDER).assertIsDisplayed()
-        onNodeWithTag(DetailTestTags.LENGTH_SLIDER).assertIsDisplayed()
-        onNodeWithTag(DetailTestTags.DEPTH_SLIDER).assertIsDisplayed()
+        listOf(
+            FractalControl.ANGLE to DetailTestTags.ANGLE_SLIDER,
+            FractalControl.THICKNESS to DetailTestTags.THICKNESS_SLIDER,
+            FractalControl.LENGTH to DetailTestTags.LENGTH_SLIDER,
+            FractalControl.DEPTH to DetailTestTags.DEPTH_SLIDER,
+        ).forEach { (control, slider) ->
+            onNodeWithTag(DetailTestTags.controlIcon(control)).performClick()
+            onNodeWithTag(slider).assertIsDisplayed()
+        }
     }
 
     @Test
@@ -95,14 +106,29 @@ class FractalDetailScreenTest {
             }
         }
 
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.DEPTH)).performClick()
         onNodeWithTag(DetailTestTags.DEPTH_SLIDER).assertIsDisplayed()
-        onNodeWithTag(DetailTestTags.THICKNESS_SLIDER).assertIsDisplayed()
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.THICKNESS)).assertIsDisplayed()
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.ANGLE)).assertDoesNotExist()
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.LENGTH)).assertDoesNotExist()
         onNodeWithTag(DetailTestTags.ANGLE_SLIDER).assertDoesNotExist()
         onNodeWithTag(DetailTestTags.LENGTH_SLIDER).assertDoesNotExist()
     }
 
 
 
+
+    @Test
+    fun controls_areCollapsedByDefault() = runComposeUiTest {
+        setContent {
+            FractalExplorerTheme {
+                FractalDetailScreen(state = contentState(), onIntent = {})
+            }
+        }
+
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.ANGLE)).assertIsDisplayed()
+        onNodeWithTag(DetailTestTags.ANGLE_SLIDER).assertDoesNotExist()
+    }
 
     @Test
     fun showsError_whenStateHasError() = runComposeUiTest {
@@ -125,10 +151,15 @@ class FractalDetailScreenTest {
                 FractalDetailScreen(state = contentState(), onIntent = {})
             }
         }
-        // Árbol por defecto: grosor 6 dp, longitud 70 %, ángulo 28°, profundidad 8.
-        onNodeWithText("6.0 dp").assertIsDisplayed()
-        onNodeWithText("70 %").assertIsDisplayed()
-        onNodeWithText("28°").assertIsDisplayed()
+        // Árbol por defecto: grosor 6 dp, longitud 70 %, ángulo 28°. Se abre un slider a la vez.
+        listOf(
+            FractalControl.THICKNESS to "6.0 dp",
+            FractalControl.LENGTH to "70 %",
+            FractalControl.ANGLE to "28°",
+        ).forEach { (control, text) ->
+            onNodeWithTag(DetailTestTags.controlIcon(control)).performClick()
+            onNodeWithText(text).assertIsDisplayed()
+        }
     }
 
     @Test
@@ -143,6 +174,7 @@ class FractalDetailScreenTest {
             }
         }
 
+        onNodeWithTag(DetailTestTags.controlIcon(FractalControl.ANGLE)).performClick()
         // Ajustar el slider de ángulo mediante su acción semántica de "set progress".
         onNodeWithTag(DetailTestTags.ANGLE_SLIDER)
             .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
