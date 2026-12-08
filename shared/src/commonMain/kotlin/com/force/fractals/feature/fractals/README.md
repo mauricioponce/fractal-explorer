@@ -10,6 +10,7 @@ el fractal dibujado y controles en vivo. Fractales disponibles:
 - **Curva de Koch**
 - **Conjunto de Julia** (relleno, c = −0,835 − 0,2321i)
 - **Conjunto de Mandelbrot** (z → z² + c, z₀ = 0)
+- **Función de Weierstrass** (f(x) = Σ aⁿ·cos(bⁿπx), a = 0,5, b = 13)
 
 ## Flujos
 1. **Lista** (`FractalListScreen`): carga el catálogo vía `GetFractals`. Tocar un item emite
@@ -32,11 +33,12 @@ muestra esos sliders.
 | Curva de Koch | profundidad, grosor |
 | Conjunto de Julia | profundidad (resolución de la malla), grosor (tamaño del punto) |
 | Conjunto de Mandelbrot | profundidad (resolución de la malla), grosor (tamaño del punto) |
+| Función de Weierstrass | profundidad (nº de términos de la suma), grosor |
 
 ## Arquitectura (Clean + slicing vertical)
 ```
 domain/      Fractal, FractalControl, ControlSpec, FractalParameters, Segment,
-             FractalGenerator (+ BinaryTree/Sierpinski/Carpet/BarnsleyFern/Koch/JuliaSet/MandelbrotSet), FractalGeneratorRegistry,
+             FractalGenerator (+ BinaryTree/Sierpinski/Carpet/BarnsleyFern/Koch/JuliaSet/MandelbrotSet/WeierstrassFunction), FractalGeneratorRegistry,
              FractalRepository (interfaz), GetFractals, GetFractal      ← Kotlin puro
 data/        InMemoryFractalCatalogDataSource, FractalRepositoryImpl    ← mapea a AppError
 plugin/       FractalPlugin + FractalPlugins (único registro de fractales)
@@ -107,6 +109,24 @@ di/          fractalsModule (Koin)
 - Malla calculada desde enteros: exactamente simétrica respecto al eje real. Determinista y
   acotada (máx. 300 × 300 celdas × 50 iteraciones).
 
+## Modelo de la función de Weierstrass
+- Gráfica de `f(x) = Σₙ aⁿ·cos(bⁿπx)`, `n = 0 … N − 1`, con `a = 0,5` y `b = 13` fijos (`b`
+  impar, `ab = 6,5 > 1 + 3π/2 ≈ 5,712`). Con la serie infinita, `f` es continua en todo punto
+  y no derivable en ninguno; su gráfico tiene dimensión `D = 2 + log a / log b ≈ 1,72976`.
+- La **profundidad** es el número de términos `N` (1–4), no una recursión. Cada término
+  oscila 13 veces más rápido y con la mitad de amplitud, así que la longitud de la curva crece
+  con cada uno.
+- Se dibuja como una polilínea continua de `Segment`s. En x se muestra `[−1, 1]`: como `b` es
+  impar, `f` es par y de período 2, así que es un período completo y la curva es simétrica. En
+  y, `f` se divide entre su máximo `Σ aⁿ` (valor en `x = 0`) para que el pico toque el margen
+  superior; la proporción entre ejes no es la real.
+- Segmentos: 8 muestras por período del último término (`8·13^(N−1)`), con mínimo 128 y tope
+  20 000. N = 1…4 da 128, 128, 1352 y 17 576 segmentos. Un quinto término pediría ~228 000
+  muestras, por eso la profundidad se detiene en 4.
+- `depth` del segmento es la **banda de altura** (0–7, de abajo arriba) de su punto medio:
+  da el degradado vertical. Determinista, sin aleatoriedad.
+- Se fijan `a` y `b` para no añadir controles: un `b` distinto exige otro número de muestras, y
+  la condición `ab > 1 + 3π/2` los ata entre sí.
 Todos los generadores emiten `Segment`s en coordenadas normalizadas `[0, 1]`, así que el
 renderer (`FractalCanvas`) es el mismo. El dominio no conoce píxeles → unit-testable.
 
@@ -132,23 +152,26 @@ verdad de ese fractal:
 - La pantalla toma rango y pasos del `ControlSpec`; el ViewModel no conoce ningún límite.
 - `Fractal` (catálogo) ya no lleva parámetros por defecto: son del fractal, no del dato.
 
-| Control | Árbol binario | Triángulo de Sierpinski | Alfombra | Helecho | Koch |
-|---------|---------------|-------------------------|----------|---------|------|
-| Ángulo | 0°–360° (28°) | — | — | — | — |
-| Grosor | 1–12 dp (6) | 1–12 dp (3) | 1–6 dp (2) | 1–6 dp (1,5) | 1–8 dp (2) |
-| Longitud (ratio) | 50%–80% (70%) | — | — | — | — |
-| Profundidad | 1–10 (8) | 1–7 (5) | 1–5 (4) | 1–5 (3) | 1–7 (4) |
+| Control | Árbol binario | Triángulo de Sierpinski | Alfombra | Helecho | Koch | Weierstrass |
+|---------|---------------|-------------------------|----------|---------|------|-------------|
+| Ángulo | 0°–360° (28°) | — | — | — | — | — |
+| Grosor | 1–12 dp (6) | 1–12 dp (3) | 1–6 dp (2) | 1–6 dp (1,5) | 1–8 dp (2) | 1–6 dp (1,5) |
+| Longitud (ratio) | 50%–80% (70%) | — | — | — | — | — |
+| Profundidad | 1–10 (8) | 1–7 (5) | 1–5 (4) | 1–5 (3) | 1–7 (4) | 1–4 (3) |
 La profundidad difiere porque el coste difiere: el árbol crece como 2ⁿ (máx. 2047
 segmentos), Sierpinski como 3ⁿ (máx. 6561), la alfombra como 8ⁿ (máx. 18 725) y el
 helecho de forma lineal (máx. 20 000 puntos), Koch como 4ⁿ (máx. 16 384) y Julia como
 (60·n)² celdas (máx. 90 000 celdas evaluadas; los puntos dibujados son una fracción:
-unos 15 000 en Mandelbrot, muchos menos en Julia).
+unos 15 000 en Mandelbrot, muchos menos en Julia). Weierstrass crece como 13ⁿ⁻¹ (máx. 17 576
+segmentos con 4 términos).
 
 ## Cómo se testea
 - **Unit (JVM, JUnit5 + MockK)**: `BinaryTreeGeneratorTest`, `SierpinskiTriangleGeneratorTest`
   (3^N triángulos, bordes, finitud), `SierpinskiCarpetGeneratorTest`,
   `BarnsleyFernGeneratorTest` (nº de puntos, rango [0, 1], determinismo),
   `KochCurveGeneratorTest` (4ⁿ segmentos, continuidad, longitud (4/3)ⁿ, límites),
+  `WeierstrassFunctionGeneratorTest` (condición `ab > 1 + 3π/2`, nº de segmentos, continuidad,
+  simetría, extremos en los márgenes, longitud creciente con los términos, límites),
   `JuliaSetGeneratorTest` (no vacío, simetría central, disco inscrito, determinismo, bandas),
   `MandelbrotSetGeneratorTest` (área ≈ 17 %, simetría respecto al eje real, origen dentro,
   determinismo, bandas),

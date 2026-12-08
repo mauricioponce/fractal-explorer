@@ -15,12 +15,13 @@ seleccionar uno se abre su detalle con el fractal dibujado y controles en vivo.
 | Curva de Koch | Recursivo (segmentos) | profundidad, grosor |
 | Conjunto de Julia (`c = −0,835 − 0,2321i`) | Tiempo de escape (malla) | profundidad (resolución), grosor |
 | Conjunto de Mandelbrot (`z² + c`) | Tiempo de escape (malla) | profundidad (resolución), grosor |
+| Función de Weierstrass (`Σ aⁿ·cos(bⁿπx)`) | Serie (polilínea) | profundidad (nº de términos), grosor |
 
 ## Qué hace
-- **Lista de fractales**: catálogo con los siete fractales.
+- **Lista de fractales**: catálogo con los ocho fractales.
 - **Detalle**: título centrado, descripción breve, representación del fractal y, en la parte
   inferior, los controles que declara cada fractal (p. ej. el árbol: **ángulo**, **grosor** y
-  **longitud**, además de la profundidad; el helecho, Julia y Mandelbrot: **profundidad** y **grosor**).
+  **longitud**, además de la profundidad; el helecho, Julia, Mandelbrot y Weierstrass: **profundidad** y **grosor**).
 - El árbol usa la **fórmula natural** de los árboles: cada rama se divide en dos y la
   longitud de cada generación es la anterior por un factor constante (autosemejanza).
 - El **conjunto de Julia** (relleno, `c = −0,835 − 0,2321i`) se calcula sobre una malla y se
@@ -28,6 +29,9 @@ seleccionar uno se abre su detalle con el fractal dibujado y controles en vivo.
   una vecindad (30 iteraciones). Aquí la profundidad es resolución, no recursión.
 - El **conjunto de Mandelbrot** (`z → z² + c`, `z₀ = 0`) usa el mismo enfoque de malla y
   puntos, pero aquí sí tiene área: los puntos son `c`, no `z₀`.
+- La **función de Weierstrass** (`f(x) = Σ aⁿ·cos(bⁿπx)`, `a = 0,5`, `b = 13`) se dibuja como
+  una polilínea. Es continua y no derivable en ningún punto; cada término añade oscilaciones
+  más rápidas y pequeñas, y la profundidad es el número de términos (1–4), no una recursión.
 - Modelo, controles y rangos de cada fractal: `shared/src/commonMain/kotlin/com/force/fractals/feature/fractals/README.md`.
 
 ## Stack
@@ -40,7 +44,7 @@ Versiones fijadas en `gradle/libs.versions.toml`. Detalle en `steering/tech-stac
 Artefactos producidos por cada agente. El árbol binario (`pipeline/binary-tree-fractal.md`)
 pasó por toda la cascada; el triángulo de Sierpinski tiene spec y pipeline
 (`specs/sierpinski-triangle/`, `pipeline/sierpinski-triangle.md`) pero no informe de QA ni
-review. La alfombra, el helecho, Koch, Julia y Mandelbrot se añadieron siguiendo el checklist
+review. La alfombra, el helecho, Koch, Julia, Mandelbrot y Weierstrass se añadieron siguiendo el checklist
 `.kiro/steering/adding-a-fractal.md`, sin spec propia.
 
 | Agente | Artefacto |

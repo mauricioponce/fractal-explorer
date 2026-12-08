@@ -51,6 +51,9 @@
     <string name="fractal_mandelbrot_set_name">Conjunto de Mandelbrot</string>
     <string name="fractal_mandelbrot_set_description">Los puntos c del plano complejo para los que la órbita de z = z² + c, partiendo de z = 0, no escapa al infinito. Es el mapa de todos los conjuntos de Julia. Se calcula sobre una malla; más profundidad significa más resolución.</string>
     <string name="fractal_mandelbrot_set_formula">z(n+1) = z(n)² + c   |   z(0) = 0\nM = { c : |z(n)| no tiende a ∞ }</string>
+    <string name="fractal_weierstrass_function_name">Función de Weierstrass</string>
+    <string name="fractal_weierstrass_function_description">Gráfica de f(x) = Σ aⁿ·cos(bⁿπx) con a = 0,5 y b = 13. Es continua en todo punto y no derivable en ninguno: cada término suma oscilaciones 13 veces más rápidas y de la mitad de amplitud, y la curva se vuelve cada vez más rugosa. Fue la primera función conocida con esta propiedad. Aquí la profundidad es el número de términos de la suma.</string>
+    <string name="fractal_weierstrass_function_formula">f(x) = Σ aⁿ·cos(bⁿ·π·x)   |   a = 0.5, b = 13\nab = 6.5 > 1 + 3π/2 ≈ 5.712\nD = 2 + log(a) / log(b) ≈ 1.72976</string>
     <!-- estados -->
     <string name="fractals_error_not_found">No se encontró el fractal solicitado.</string>
     <string name="fractals_error_unknown">Ocurrió un error inesperado.</string>

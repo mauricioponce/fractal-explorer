@@ -11,6 +11,7 @@ import com.force.fractals.feature.fractals.domain.geometry.MandelbrotSetGenerato
 import com.force.fractals.feature.fractals.domain.geometry.Segment
 import com.force.fractals.feature.fractals.domain.geometry.SierpinskiCarpetGenerator
 import com.force.fractals.feature.fractals.domain.geometry.SierpinskiTriangleGenerator
+import com.force.fractals.feature.fractals.domain.geometry.WeierstrassFunctionGenerator
 
 /**
  * **Único punto de registro** de fractales. El orden de la lista es el orden del catálogo en
@@ -60,6 +61,12 @@ internal object FractalPlugins {
             nameRes = Res.string.fractal_mandelbrot_set_name,
             descriptionRes = Res.string.fractal_mandelbrot_set_description,
             formulaRes = Res.string.fractal_mandelbrot_set_formula,
+        ),
+        FractalPlugin(
+            generator = WeierstrassFunctionGenerator(),
+            nameRes = Res.string.fractal_weierstrass_function_name,
+            descriptionRes = Res.string.fractal_weierstrass_function_description,
+            formulaRes = Res.string.fractal_weierstrass_function_formula,
         ),
     )
 

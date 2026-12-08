@@ -110,6 +110,17 @@ class FractalGeneratorControlsTest {
     }
 
     @Test
+    @DisplayName("Weierstrass recorta los términos a 4 y queda acotado a 20 000 segmentos")
+    fun weierstrassClampsAndIsFinite() {
+        val weierstrass = WeierstrassFunctionGenerator()
+        val params = weierstrass.withControl(weierstrass.defaultParameters, FractalControl.DEPTH, 99f)
+
+        assertEquals(4, params.recursionDepth)
+        assertTrue(weierstrass.generate(params).size <= 20_000)
+        assertEquals(1, weierstrass.withControl(params, FractalControl.DEPTH, -5f).recursionDepth)
+    }
+
+    @Test
     @DisplayName("la misma petición de profundidad se recorta distinto según el fractal")
     fun sameRequestClampsPerFractal() {
         val base = FractalParameters()
